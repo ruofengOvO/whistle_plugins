@@ -33,7 +33,15 @@ export default (
             })
               .then(async (response) => {
                 const responseBody = await response.text();
-                console.log(`[Response ${requestIndex}] Body: ${responseBody}`);
+                const now = new Date();
+                const timeStr =
+                  `${String(now.getHours()).padStart(2, "0")}:` +
+                  `${String(now.getMinutes()).padStart(2, "0")}:` +
+                  `${String(now.getSeconds()).padStart(2, "0")}.` +
+                  `${String(now.getMilliseconds()).padStart(3, "0")}`;
+                console.log(
+                  `[Response ${requestIndex} Time: ${timeStr}] Body: ${responseBody}`
+                );
 
                 return { requestIndex, success: true };
               })
